@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import type { Clock } from '../clock.js';
+import { ExpiringMap } from '../expiringMap.js';
 
 export const NONCE_BYTES = 32;
 
@@ -16,38 +17,26 @@ export interface NonceStore {
 }
 
 export class InMemoryNonceStore implements NonceStore {
-  private readonly expiryByValue = new Map<string, number>();
+  private readonly outstanding: ExpiringMap<true>;
 
   constructor(
-    private readonly clock: Clock,
-    private readonly ttlMs: number,
+    clock: Clock,
+    ttlMs: number,
     private readonly capacity: number,
-  ) {}
+  ) {
+    this.outstanding = new ExpiringMap(clock, ttlMs);
+  }
 
   issue(): IssuedNonce | undefined {
-    const now = this.clock.now();
-    this.evictExpired(now);
-    if (this.expiryByValue.size >= this.capacity) return undefined;
-    const nonce: IssuedNonce = {
-      value: randomBytes(NONCE_BYTES).toString('base64url'),
-      expiresAt: now + this.ttlMs,
-    };
-    this.expiryByValue.set(nonce.value, nonce.expiresAt);
-    return nonce;
+    if (this.outstanding.liveCount() >= this.capacity) return undefined;
+    const value = randomBytes(NONCE_BYTES).toString('base64url');
+    return { value, expiresAt: this.outstanding.insert(value, true) };
   }
 
   consume(value: string): ConsumeResult {
-    const expiresAt = this.expiryByValue.get(value);
-    if (expiresAt === undefined) return 'unknown';
-    this.expiryByValue.delete(value);
-    return this.clock.now() < expiresAt ? 'consumed' : 'expired';
-  }
-
-  private evictExpired(now: number): void {
-    for (const [value, expiresAt] of this.expiryByValue) {
-      // The TTL is constant, so insertion order is expiry order and the scan can stop at the first live entry.
-      if (now < expiresAt) return;
-      this.expiryByValue.delete(value);
-    }
+    const found = this.outstanding.lookup(value);
+    if (found.state === 'absent') return 'unknown';
+    this.outstanding.delete(value);
+    return found.state === 'live' ? 'consumed' : 'expired';
   }
 }

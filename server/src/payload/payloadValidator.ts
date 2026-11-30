@@ -3,15 +3,20 @@ import { Ajv, type ErrorObject } from 'ajv';
 
 const SCHEMA_V1_URL = new URL('../../../schema/payload.v1.schema.json', import.meta.url);
 
-export type PayloadValidation = { valid: true } | { valid: false; errors: string[] };
+export interface CollectPayload {
+  nonce: string;
+  [field: string]: unknown;
+}
+
+export type PayloadValidation = { valid: true; payload: CollectPayload } | { valid: false; errors: string[] };
 
 export type PayloadValidator = (payload: unknown) => PayloadValidation;
 
 export function createPayloadValidator(): PayloadValidator {
   const ajv = new Ajv({ allErrors: true, allowUnionTypes: true });
-  const validate = ajv.compile(JSON.parse(readFileSync(SCHEMA_V1_URL, 'utf8')));
+  const validate = ajv.compile<CollectPayload>(JSON.parse(readFileSync(SCHEMA_V1_URL, 'utf8')));
   return (payload) => {
-    if (validate(payload)) return { valid: true };
+    if (validate(payload)) return { valid: true, payload };
     return { valid: false, errors: (validate.errors ?? []).map(describe) };
   };
 }

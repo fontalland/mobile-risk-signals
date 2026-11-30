@@ -15,32 +15,32 @@ describe('payload schema v1', () => {
 
   for (const name of EXAMPLES) {
     it(`accepts ${name}`, () => {
-      assert.deepEqual(validate(example(name)), { valid: true });
+      assert.equal(validate(example(name)).valid, true);
     });
   }
 
-  it('ignores fields it does not know', () => {
+  it('keeps fields it does not know', () => {
     const payload = { ...example('ios-signup.v1.json'), addedInALaterSdk: { anything: 1 } };
-    assert.deepEqual(validate(payload), { valid: true });
+    assert.deepEqual(validate(payload), { valid: true, payload });
   });
 
   it('accepts integrity checks the server has never heard of', () => {
     const payload = example('ios-signup.v1.json');
     payload.integrity.checkAddedLater = true;
-    assert.deepEqual(validate(payload), { valid: true });
+    assert.equal(validate(payload).valid, true);
   });
 
   it('accepts null for a check that could not run and for a missing vendor identifier', () => {
     const payload = example('ios-signup.v1.json');
     payload.integrity.debuggerAttached = null;
     payload.identifiers.vendorScopedId = null;
-    assert.deepEqual(validate(payload), { valid: true });
+    assert.equal(validate(payload).valid, true);
   });
 
   it('accepts a payload without behavior data', () => {
     const payload = example('ios-signup.v1.json');
     delete payload.behavior;
-    assert.deepEqual(validate(payload), { valid: true });
+    assert.equal(validate(payload).valid, true);
   });
 
   it('rejects an integrity value that is not true, false or null', () => {
