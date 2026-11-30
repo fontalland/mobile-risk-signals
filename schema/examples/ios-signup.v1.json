@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "sdk": { "platform": "ios", "version": "0.1.0" },
+  "nonce": "q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJA",
+  "clientTimestamp": "2026-11-27T15:04:05Z",
+  "action": "signup",
+  "identifiers": {
+    "installId": "5b1c3e2a-8f4d-4c6b-9a7e-2d1f0c3b4a59",
+    "vendorScopedId": "E621E1F8-C36C-495A-93FC-0C247A3E6E5F"
+  },
+  "device": { "model": "iPhone16,1", "osVersion": "18.1", "locale": "en_US", "timeZone": "America/New_York" },
+  "integrity": {
+    "jailbreakPathsFileManager": false,
+    "jailbreakPathsStat": false,
+    "sandboxWriteEscaped": false,
+    "suspiciousLibraryLoaded": false,
+    "dyldInsertLibrariesSet": false,
+    "debuggerAttached": false,
+    "runningOnMac": false
+  },
+  "behavior": {
+    "motionVariance": 0.0182,
+    "fields": [{ "field": "ssn", "pasted": false, "typingMs": 6400, "backspaces": 1, "backgroundSwitches": 0 }]
+  }
+}

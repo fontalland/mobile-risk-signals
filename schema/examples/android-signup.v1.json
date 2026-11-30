@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "sdk": { "platform": "android", "version": "0.1.0" },
+  "nonce": "q83vEjRWeJCrze8SNFZ4kKvN7xI0VniQq83vEjRWeJA",
+  "clientTimestamp": "2026-11-27T15:04:05.250Z",
+  "action": "signup",
+  "identifiers": {
+    "installId": "0d9f6c1e-3b2a-4e5d-8c7b-6a5f4e3d2c1b",
+    "vendorScopedId": "9774d56d682e549c"
+  },
+  "device": { "model": "SM-S928B", "osVersion": "15", "locale": "en_US", "timeZone": "America/New_York" },
+  "integrity": {
+    "emulatorBuildProperties": false,
+    "emulatorHardwareMismatch": false,
+    "suBinaryPresent": false,
+    "magiskArtifactsPresent": null,
+    "debuggerAttached": false,
+    "hookFrameworkLoaded": false
+  }
+}

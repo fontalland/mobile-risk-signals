@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+.env
+*.p8
+*.keystore
+build/
+.gradle/
+.build/
+xcuserdata/
